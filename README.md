@@ -1,4 +1,18 @@
-# RazorRecovery.OS: Autonomous Payment Failure Diagnostic & Guardrailed Recovery Agent
+# RazorRecovery.OS — Autonomous Payment Failure Diagnostic & Guardrailed Recovery Agent
+
+[![Live App](https://img.shields.io/badge/Live%20Demo-Vercel%20Dashboard-000000?style=flat-square&logo=vercel)](https://razorpay-recovery-ai.vercel.app)
+[![API Docs](https://img.shields.io/badge/API%20Docs-FastAPI%20on%20Render-009688?style=flat-square&logo=fastapi&logoColor=white)](https://razorpay-recovery-ai.onrender.com/docs)
+[![Backend](https://img.shields.io/badge/Backend-Python%203.11%20%7C%20SQLAlchemy-3776AB?style=flat-square)](backend/main.py)
+[![Frontend](https://img.shields.io/badge/Frontend-React%2018%20%7C%20Vite%20%7C%20Tailwind-38BDF8?style=flat-square)](frontend/package.json)
+
+```mermaid
+flowchart LR
+    F["FAILED Checkout<br/>Error Payload & Velocity"] --> AI["Layer 1: AI Diagnostic Engine<br/>Root Cause & Salvage Probability"]
+    AI --> G["Layer 2: Deterministic Guardrails<br/>Retry Cap (≤2) · Capital Ceiling"]
+    G -- "Policy Breach" --> ESC["ESCALATED<br/>Human Review"]
+    G -- "Approved" --> RZP["Layer 3: Razorpay Payment Links API<br/>Live Hosted rzp.io Link"]
+    RZP --> LED["Layer 4: Append-Only Audit Ledger<br/>& Real-Time Recovery KPIs"]
+```
 
 RazorRecovery.OS is an intelligent, dual-layer autonomous revenue recovery engine built to intercept, diagnose, and recover failed or abandoned transactions across digital checkouts. By strictly decoupling probabilistic AI diagnostics from deterministic execution guardrails, the system eliminates unconstrained agent actions while generating authentic recovery payment links via the Razorpay API.
 
